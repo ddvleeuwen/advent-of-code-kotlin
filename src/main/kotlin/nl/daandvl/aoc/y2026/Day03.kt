@@ -53,6 +53,7 @@ class Day03 : Solution(year = 2026, day = 3) {
                     && checkLocationForTree(treeX + dx - dy, treeY + dy + dx, forest)
                     && checkLocationForTree(treeX - dy, treeY + dx, forest)
         }
+
         return SquareCounts(
             straight = squares.count { it.dy == 0 },
             all = squares.size,

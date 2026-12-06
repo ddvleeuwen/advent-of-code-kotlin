@@ -23,6 +23,7 @@ class Day05 : Solution(year = 2026, day = 5) {
         val seen = mutableSetOf(0L)
         var newNumbers = setOf(0L)
         var presses = 0
+
         while (newNumbers.isNotEmpty() && presses < maxPresses) {
             newNumbers = newNumbers
                 .flatMap { value -> buttons.map { press(it, value) } }
@@ -30,22 +31,22 @@ class Day05 : Solution(year = 2026, day = 5) {
                 .toSet()
             presses++
         }
+
         return seen
     }
 
     private fun press(button: String, value: Long): Long  {
         val stripped = button.substring(1, button.length - 1)
+
         val result = when {
             stripped == "bksp" -> value / 10
             stripped == "oct" -> value.toString(8).toLong()
             stripped.startsWith('*') -> value * stripped.drop(1).toLong()
             stripped.startsWith('/') -> value / stripped.drop(1).toLong()
-            stripped.contains("->") -> {
-                val values = stripped.split("->")
-                value.toString().replace(values[0], values[1]).toLong()
-            }
+            stripped.contains("->") -> value.toString().replace(stripped[0], stripped[3]).toLong()
             else -> value * 10 + stripped.toLong()
         }
+
         return if (result > 9999) value else result
     }
 }

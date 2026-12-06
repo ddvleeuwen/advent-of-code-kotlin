@@ -22,6 +22,7 @@ class Day04 : Solution(year = 2026, day = 4) {
         for (instructions in 1..barcode.length) {
             if (canBePrintedWith(instructions, barcode)) return instructions
         }
+
         return barcode.length
     }
 

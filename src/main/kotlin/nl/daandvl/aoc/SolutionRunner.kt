@@ -4,6 +4,7 @@ import nl.daandvl.aoc.y2026.Day01
 import nl.daandvl.aoc.y2026.Day02
 import nl.daandvl.aoc.y2026.Day03
 import nl.daandvl.aoc.y2026.Day04
+import nl.daandvl.aoc.y2026.Day05
 import kotlin.io.path.Path
 import kotlin.io.path.absolute
 import kotlin.io.path.createFile
@@ -18,7 +19,8 @@ object SolutionRunner {
         Day01(),
         Day02(),
         Day03(),
-        Day04()
+        Day04(),
+        Day05()
     )
 
     fun runAll() {

@@ -26,6 +26,7 @@ class Day02 : Solution(year = 2026, day = 2) {
 
     override fun solve(input: List<String>): Answer {
         val program: Program = input[0]
+
         return Answer(
             part1 = executeProgram(program),
             part2 = executeProgram(program.optimized()),
